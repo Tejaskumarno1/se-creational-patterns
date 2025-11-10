@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Food Delivery App — Creational Patterns Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root { font-family: system-ui, Arial; }
+    body { margin: 0; background: #0b1020; color: #eaf0ff; }
+    header { padding: 1rem 1.25rem; background: #111735; border-bottom: 1px solid #27305d; }
+    h1 { margin: 0; font-size: 1.25rem; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: #141b3f; border: 1px solid #27305d; border-radius: 14px; padding: 1rem; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .card h2 { margin-top: 0; font-size: 1.05rem; }
+    button { cursor: pointer; border: 1px solid #4151a6; background: #1b2560; color: #eaf0ff; padding: .55rem .8rem; border-radius: 10px; }
+    button:active { transform: translateY(1px); }
+    .log { white-space: pre-wrap; background: #0e1638; border: 1px dashed #4151a6; border-radius: 10px; padding: .75rem; height: 160px; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    footer { opacity: .8; font-size: .85rem; padding: 1rem; text-align: center; }
+    .ok { color: #9ef7b3; }
+    .muted { color: #aab3e8; }
+  </style>
+</head>
+<body>
+  <header><h1>Food Delivery App — Creational Design Patterns (Singleton, Factory, Abstract Factory, Builder, Prototype)</h1></header>
+
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h2>Singleton — AppConfig</h2>
+        <p class="muted">One shared config for currency, tax, discounts. Always the same instance.</p>
+        <button id="btnSingleton">Test Singleton</button>
+      </div>
+
+      <div class="card">
+        <h2>Factory Method — UserFactory</h2>
+        <p class="muted">Create Customer / DeliveryPartner / Restaurant without many <code>new</code>s.</p>
+        <button id="btnFactory">Create 3 Users</button>
+      </div>
+
+      <div class="card">
+        <h2>Abstract Factory — PaymentFamily</h2>
+        <p class="muted">Switch payment families (UPI / Wallet / COD / Card) without changing client code.</p>
+        <select id="paymentFamily">
+          <option>UPI</option>
+          <option>Wallet</option>
+          <option>COD</option>
+          <option>Card</option>
+        </select>
+        <button id="btnAbstractFactory">Pay ₹499</button>
+      </div>
+
+      <div class="card">
+        <h2>Builder — PizzaOrderBuilder</h2>
+        <p class="muted">Step-by-step creation with optional add-ons.</p>
+        <button id="btnBuilder">Build Custom Pizza</button>
+      </div>
+
+      <div class="card">
+        <h2>Prototype — Clone Order</h2>
+        <p class="muted">Clone an existing order (quick reorder), then tweak it.</p>
+        <button id="btnPrototype">Clone Last Pizza</button>
+      </div>
+
+      <div class="card">
+        <h2>Output</h2>
+        <div id="log" class="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>UI/UX kept minimal. Open DevTools console for extra logs. 🚀</footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
